@@ -42,6 +42,7 @@ function(configure_osccontrol_target TARGET)
         Source/ControlElementToggle.h
         Source/ControlElementUI.cpp
         Source/ControlElementUI.h
+        Source/HostResolver.h
         Source/LayoutHints.cpp
         Source/LayoutHints.h
         Source/PluginEditor.cpp
