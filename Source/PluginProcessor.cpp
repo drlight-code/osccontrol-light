@@ -26,6 +26,8 @@
 
 #include "PresetParser.h"
 
+#include "HostResolver.h"
+
 #include "ControlElementHost.h"
 #include "ControlElementFactory.h"
 
@@ -130,7 +132,8 @@ initializeHeadless
     PresetParser preset (inputStream);
 
     oscSender = std::make_unique<OSCSender> ();
-    oscSender->connect (preset.getHost (), preset.getPort ());
+    oscSender->connect (resolveHostToIPv4 (preset.getHost ()),
+                        preset.getPort ());
 
     ControlElementFactory factory (*oscSender);
     for(auto control : preset.getControlElements ()) {

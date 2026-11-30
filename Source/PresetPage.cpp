@@ -20,6 +20,8 @@
 
 #include "PresetParser.h"
 
+#include "HostResolver.h"
+
 #include "LayoutHints.h"
 
 #include "ControlContainer.h"
@@ -128,7 +130,7 @@ connectOsc ()
         + host.toString () + ":" + port.toString();
     Logger::writeToLog(message);
 
-    oscSender.connect(host.getValue (), port.getValue ());
+    oscSender.connect(resolveHostToIPv4 (host.toString ()), port.getValue ());
 
     for (auto & control : container->getControlElements ()) {
         control->setEnabled(true);
